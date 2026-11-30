@@ -9,17 +9,26 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 // 'unsafe-inline' scripts stay: pages are statically generated, so per-request nonces aren't possible,
 // and Next.js, next-themes and Google Analytics all rely on inline bootstrap scripts.
 const isDev = process.env.NODE_ENV !== 'production'
-const googleAnalytics = '*.google-analytics.com *.analytics.google.com www.googletagmanager.com'
+// GA4 (with Google Signals) beacons: note the bare analytics.google.com, which *.analytics.google.com doesn't match
+const googleAnalytics =
+  '*.google-analytics.com analytics.google.com *.analytics.google.com www.google.com *.g.doubleclick.net www.googletagmanager.com'
+// Vercel preview deployments inject the Vercel Toolbar (vercel.live) and, with Deployment Protection,
+// a manifest from vercel.com. Only allowed on previews, never in production.
+const isVercelPreview = process.env.VERCEL_ENV === 'preview'
+const vercelLive = isVercelPreview ? 'vercel.live' : ''
 
+// img-src allows any https: image because the GA Signals pixel is served from the visitor's
+// country Google domain (google.com.au, google.co.uk, ...), which can't be listed up front.
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval'" : ''} giscus.app www.googletagmanager.com va.vercel-scripts.com;
-  style-src 'self' 'unsafe-inline';
-  img-src 'self' blob: data: ${googleAnalytics};
+  script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval'" : ''} giscus.app www.googletagmanager.com va.vercel-scripts.com ${vercelLive};
+  style-src 'self' 'unsafe-inline' ${vercelLive};
+  img-src 'self' blob: data: https:;
   media-src 'self';
-  connect-src 'self' ${googleAnalytics};
-  font-src 'self';
-  frame-src giscus.app;
+  connect-src 'self' ${googleAnalytics} ${isVercelPreview ? 'vercel.live wss://ws-us3.pusher.com' : ''};
+  font-src 'self' ${isVercelPreview ? 'vercel.live assets.vercel.com' : ''};
+  frame-src giscus.app ${vercelLive};
+  manifest-src 'self' ${isVercelPreview ? 'vercel.com' : ''};
   object-src 'none';
   base-uri 'self';
   form-action 'self';
