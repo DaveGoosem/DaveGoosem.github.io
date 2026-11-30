@@ -16,7 +16,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@next/bundle-analyzer": "14.1.4",
+    "@next/bundle-analyzer": "15.5.29",
     "@tailwindcss/forms": "^0.5.7",
     "@tailwindcss/typography": "^0.5.12",
     "@vercel/speed-insights": "^1.2.0",
@@ -28,11 +28,11 @@
     "image-size": "2.0.4",
     "next": "15.5.29",
     "next-contentlayer2": "0.5.8",
-    "next-themes": "^0.3.0",
+    "next-themes": "^0.4.6",
     "pliny": "0.4.1",
     "postcss": "^8.5.32",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
     "reading-time": "1.5.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-citation": "^2.0.0",
@@ -51,7 +51,8 @@
     "@eslint/js": "^9.39.1",
     "@svgr/webpack": "^8.0.1",
     "@types/mdx": "^2.0.12",
-    "@types/react": "^18.2.73",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "cross-env": "^7.0.3",
     "eslint": "^9.39.1",
     "eslint-config-prettier": "^10.1.8",
@@ -74,7 +75,12 @@
     "toml": "^5.0.1",
     "uuid": "^11.1.1",
     "katex": "^0.18.2",
-    "zod": "^4.6.6"
+    "zod": "^4.6.6",
+    "kbar": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    },
+    "next-themes": "$next-themes"
   },
   "lint-staged": {
     "*.+(js|jsx|ts|tsx)": [
