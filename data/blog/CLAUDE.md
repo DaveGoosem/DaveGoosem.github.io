@@ -15,6 +15,7 @@ lastmod: 'YYYY-MM-DD'
 tags: ['XMCloud', 'Sitecore', 'Next.js']
 draft: true
 summary: 'One-paragraph summary displayed on listing pages and in RSS.'
+postType: technical
 layout: DaveLayout
 images: ['/static/images/posts/YYYY/post-slug-name/og-image.png']
 authors: ['default']
@@ -24,18 +25,27 @@ canonicalUrl: ''
 
 ### Field notes
 
-| Field          | Required | Notes                                                                                 |
-| -------------- | -------- | ------------------------------------------------------------------------------------- |
-| `title`        | yes      | Displayed in `<h1>` and `<title>`                                                     |
-| `date`         | yes      | ISO format `'YYYY-MM-DD'` — original publish date, never change it                    |
-| `lastmod`      | no       | ISO format — set when substantially updating a post; drives `dateModified` in JSON-LD |
-| `tags`         | yes      | Array of strings; see tag list below — casing matters                                 |
-| `draft`        | yes      | `true` while writing, `false` to publish                                              |
-| `summary`      | yes      | Also used for OG description and RSS — write a complete sentence                      |
-| `layout`       | no       | Default: `DaveLayout` — see `layouts/CLAUDE.md` for differences                       |
-| `images`       | no       | **Must be non-empty before publishing.** First entry is the OG/social share image     |
-| `authors`      | no       | Defaults to `['default']` (David Goosem)                                              |
-| `canonicalUrl` | no       | Only set if this post was originally published elsewhere                              |
+| Field           | Required | Notes                                                                                                            |
+| --------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| `title`         | yes      | Displayed in `<h1>` and `<title>`                                                                                |
+| `date`          | yes      | ISO format `'YYYY-MM-DD'` — original publish date, never change it                                               |
+| `lastmod`       | no       | ISO format — set when substantially updating a post; drives `dateModified` in JSON-LD                            |
+| `tags`          | yes      | Array of strings; see tag list below — casing matters                                                            |
+| `draft`         | yes      | `true` while writing, `false` to publish                                                                         |
+| `summary`       | yes      | Also used for OG description and RSS — write a complete sentence                                                 |
+| `postType`      | no       | `technical` (default) or `thought-leadership`; only technical posts get the automatic age notice                 |
+| `series`        | no       | Series name, identical on every part; adds a "Part X of N" box listing all parts in date order                   |
+| `layout`        | no       | Default: `DaveLayout` — see `layouts/CLAUDE.md` for differences                                                  |
+| `images`        | no       | **Must be non-empty before publishing.** First entry is the OG/social share image                                |
+| `authors`       | no       | Defaults to `['default']` (David Goosem)                                                                         |
+| `canonicalUrl`  | no       | Only set if this post was originally published elsewhere                                                         |
+| `supersededBy`  | no       | Slug of a newer post that replaces this one; linked from the age notice (build fails if the slug does not exist) |
+| `outdatedNote`  | no       | Custom wording for the age notice; shows it even on recent posts                                                 |
+| `hideAgeNotice` | no       | `true` to hide the automatic age notice on an evergreen post                                                     |
+
+## Age Notice
+
+`DaveLayout` shows a notice at the top of any **technical** post (see `postType`) whose `lastmod` (or `date`) is more than 3 years old (`AGE_NOTICE_YEARS` in `components/AgeNotice.tsx`). Setting `lastmod` after a substantial refresh resets the clock. Use the three fields above to customise it.
 
 ## Images
 

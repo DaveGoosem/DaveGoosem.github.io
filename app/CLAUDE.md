@@ -11,7 +11,6 @@
 | `/tags`             | `app/tags/page.tsx`             | All tags                                 |
 | `/tags/[tag]`       | `app/tags/[tag]/page.tsx`       | Posts by tag                             |
 | `/about`            | `app/about/page.tsx`            | About page                               |
-| `/projects`         | `app/projects/page.tsx`         | Template placeholder, `noindex`          |
 | `/contact`          | `app/contact/page.tsx`          | MDX from `data/pages/contact.mdx`        |
 | `/privacy`          | `app/privacy/page.tsx`          | MDX from `data/pages/privacy.mdx`        |
 
@@ -21,7 +20,7 @@ Posts flow: MDX file → Contentlayer2 (generates typed object) → `app/blog/[.
 
 ## SEO & Metadata
 
-**For static pages** (`/about`, `/projects`, `/tags`, etc.) — use `genPageMetadata()` from `app/seo.tsx`:
+**For static pages** (`/about`, `/tags`, etc.) — use `genPageMetadata()` from `app/seo.tsx`:
 
 ```ts
 import { genPageMetadata } from 'app/seo'
