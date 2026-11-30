@@ -71,7 +71,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <link rel="icon" type="image/svg+xml" href="/static/favicons/favicon.svg" />
       <link rel="shortcut icon" href="/static/favicons/favicon.ico" />
       <link rel="apple-touch-icon" sizes="180x180" href="/static/favicons/apple-touch-icon.png" />
-      <link rel="manifest" href="/static/favicons/site.webmanifest" />
+      {/* use-credentials: browsers fetch manifests without cookies, so Vercel Deployment Protection
+          on preview URLs would redirect the request to its login page and fail CORS */}
+      <link rel="manifest" href="/static/favicons/site.webmanifest" crossOrigin="use-credentials" />
       <link rel="mask-icon" href="/static/favicons/safari-pinned-tab.svg" color="#5bbad5" />
       <meta name="msapplication-TileColor" content="#000000" />
       <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
