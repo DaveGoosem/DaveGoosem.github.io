@@ -11,6 +11,7 @@ import PostSimple from '@/layouts/PostSimple'
 import PostLayout from '@/layouts/PostLayout'
 import PostBanner from '@/layouts/PostBanner'
 import DaveLayout from '@/layouts/DaveLayout'
+import { getRelatedPosts } from '@/components/RelatedPosts'
 import { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 import { notFound } from 'next/navigation'
@@ -119,6 +120,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     return coreContent(authorResults as Authors)
   })
   const mainContent = coreContent(post)
+  const related = getRelatedPosts(mainContent, sortedCoreContents)
+  const replacement = post.supersededBy
+    ? sortedCoreContents.find((p) => p.slug === post.supersededBy)
+    : undefined
+  if (post.supersededBy && !replacement) {
+    throw new Error(`"${post.slug}" has supersededBy "${post.supersededBy}", which is not a post`)
+  }
+  const supersededBy = replacement && { path: replacement.path, title: replacement.title }
   const minutes = Math.max(1, Math.round(post.readingTime?.minutes ?? 1))
   const jsonLd = jsonLdGraph(
     {
@@ -144,7 +153,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
   return (
     <>
       <script {...jsonLdScript(jsonLd)} />
-      <Layout content={mainContent} authorDetails={authorDetails} next={next} prev={prev}>
+      <Layout
+        content={mainContent}
+        authorDetails={authorDetails}
+        next={next}
+        prev={prev}
+        related={related}
+        supersededBy={supersededBy}
+      >
         <MDXLayoutRenderer code={post.body.code} components={components} toc={post.toc} />
       </Layout>
     </>

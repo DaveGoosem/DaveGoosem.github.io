@@ -96,6 +96,10 @@ export const Blog = defineDocumentType(() => ({
     layout: { type: 'string' },
     bibliography: { type: 'string' },
     canonicalUrl: { type: 'string' },
+    // Age notice (see components/AgeNotice.tsx)
+    outdatedNote: { type: 'string' },
+    supersededBy: { type: 'string' },
+    hideAgeNotice: { type: 'boolean' },
   },
   computedFields: {
     ...computedFields,
