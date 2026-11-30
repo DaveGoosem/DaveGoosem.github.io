@@ -103,6 +103,8 @@ export const Blog = defineDocumentType(() => ({
       options: ['technical', 'thought-leadership'],
       default: 'technical',
     },
+    // Posts sharing the same series name are listed together, ordered by date (see components/SeriesNav.tsx)
+    series: { type: 'string' },
     // Age notice overrides
     outdatedNote: { type: 'string' },
     supersededBy: { type: 'string' },

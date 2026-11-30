@@ -17,6 +17,7 @@ import Bleed from 'pliny/ui/Bleed'
 import AuthorCard from '@/components/AuthorCard'
 import AgeNotice from '@/components/AgeNotice'
 import RelatedPosts from '@/components/RelatedPosts'
+import SeriesNav, { type SeriesPart } from '@/components/SeriesNav'
 
 const postDateTemplate: Intl.DateTimeFormatOptions = {
   year: 'numeric',
@@ -31,6 +32,7 @@ interface LayoutProps {
   prev?: { path: string; title: string }
   related?: CoreContent<Blog>[]
   supersededBy?: { path: string; title: string }
+  series?: { name: string; parts: SeriesPart[] }
   children: ReactNode
 }
 
@@ -65,6 +67,7 @@ export default function DaveLayout({
   prev,
   related = [],
   supersededBy,
+  series,
   children,
 }: LayoutProps) {
   const { slug, path, date, lastmod, title, images, tags, readingTime } = content
@@ -147,6 +150,7 @@ export default function DaveLayout({
               supersededBy={supersededBy}
               hide={content.hideAgeNotice || content.postType === 'thought-leadership'}
             />
+            {series && <SeriesNav name={series.name} parts={series.parts} currentSlug={slug} />}
             <div className="prose max-w-none pb-8 dark:prose-invert md:prose-lg">{children}</div>
             {/* Comments are switched off for this layout.
             {siteMetadata.comments && (

@@ -128,6 +128,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     throw new Error(`"${post.slug}" has supersededBy "${post.supersededBy}", which is not a post`)
   }
   const supersededBy = replacement && { path: replacement.path, title: replacement.title }
+  const series = post.series
+    ? {
+        name: post.series,
+        parts: sortedCoreContents
+          .filter((p) => p.series === post.series)
+          .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+          .map(({ slug, path, title }) => ({ slug, path, title })),
+      }
+    : undefined
   const minutes = Math.max(1, Math.round(post.readingTime?.minutes ?? 1))
   const jsonLd = jsonLdGraph(
     {
@@ -160,6 +169,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
         prev={prev}
         related={related}
         supersededBy={supersededBy}
+        series={series}
       >
         <MDXLayoutRenderer code={post.body.code} components={components} toc={post.toc} />
       </Layout>

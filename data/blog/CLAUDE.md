@@ -34,6 +34,7 @@ canonicalUrl: ''
 | `draft`         | yes      | `true` while writing, `false` to publish                                                                         |
 | `summary`       | yes      | Also used for OG description and RSS — write a complete sentence                                                 |
 | `postType`      | no       | `technical` (default) or `thought-leadership`; only technical posts get the automatic age notice                 |
+| `series`        | no       | Series name, identical on every part; adds a "Part X of N" box listing all parts in date order                   |
 | `layout`        | no       | Default: `DaveLayout` — see `layouts/CLAUDE.md` for differences                                                  |
 | `images`        | no       | **Must be non-empty before publishing.** First entry is the OG/social share image                                |
 | `authors`       | no       | Defaults to `['default']` (David Goosem)                                                                         |

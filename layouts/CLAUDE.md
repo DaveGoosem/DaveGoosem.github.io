@@ -9,7 +9,7 @@
 | `PostBanner` | On (Giscus) | Full-bleed banner      | No             | No        | Feature/visual-heavy posts    |
 | `PostSimple` | On (Giscus) | No                     | No             | No        | Minimal/short-form posts      |
 
-`DaveLayout` also renders the age notice (`components/AgeNotice.tsx`) and up to three related posts by shared tags (`components/RelatedPosts.tsx`); both are computed in `app/blog/[...slug]/page.tsx`.
+`DaveLayout` also renders the age notice (`components/AgeNotice.tsx`), series navigation (`components/SeriesNav.tsx`) and up to three related posts by shared tags (`components/RelatedPosts.tsx`); all three are computed in `app/blog/[...slug]/page.tsx`.
 
 `DaveLayout` is the default set in `app/blog/[...slug]/page.tsx`. Giscus is configured via env vars — see `data/siteMetadata.js`.
 
