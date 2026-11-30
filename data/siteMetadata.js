@@ -10,16 +10,10 @@ const siteMetadata = {
   siteRepo: 'https://github.com/DaveGoosem/DaveGoosem.github.io',
   siteLogo: '/static/images/Logos/DaveGoosem.com_Logo_White.png',
   socialBanner: '/static/images/twitter-card.png',
-  mastodon: 'https://mastodon.social/@mastodonuser',
-  email: 'address@yoursite.com',
   github: 'https://github.com/DaveGoosem',
   twitter: 'https://twitter.com/DaveGoosem',
   bluesky: 'https://bsky.app/profile/davegoosem.bsky.social',
-  facebook: 'https://facebook.com',
-  youtube: 'https://youtube.com',
   linkedin: 'https://www.linkedin.com/in/davidgoosem',
-  threads: 'https://www.threads.net',
-  instagram: 'https://www.instagram.com',
   locale: 'en-US',
   analytics: {
     // If you want to use an analytics provider you have to add it to the

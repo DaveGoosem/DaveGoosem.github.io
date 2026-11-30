@@ -15,6 +15,9 @@ import TableOfContents from '@/components/TableOfContents'
 import ScrollTopAndComment from '@/components/ScrollTopAndComment'
 import Bleed from 'pliny/ui/Bleed'
 import AuthorCard from '@/components/AuthorCard'
+import AgeNotice from '@/components/AgeNotice'
+import RelatedPosts from '@/components/RelatedPosts'
+import SeriesNav, { type SeriesPart } from '@/components/SeriesNav'
 
 const postDateTemplate: Intl.DateTimeFormatOptions = {
   year: 'numeric',
@@ -27,6 +30,9 @@ interface LayoutProps {
   authorDetails: CoreContent<Authors>[]
   next?: { path: string; title: string }
   prev?: { path: string; title: string }
+  related?: CoreContent<Blog>[]
+  supersededBy?: { path: string; title: string }
+  series?: { name: string; parts: SeriesPart[] }
   children: ReactNode
 }
 
@@ -54,8 +60,17 @@ function PrevNextLink({
   )
 }
 
-export default function DaveLayout({ content, authorDetails, next, prev, children }: LayoutProps) {
-  const { slug, path, date, title, images, tags, readingTime } = content
+export default function DaveLayout({
+  content,
+  authorDetails,
+  next,
+  prev,
+  related = [],
+  supersededBy,
+  series,
+  children,
+}: LayoutProps) {
+  const { slug, path, date, lastmod, title, images, tags, readingTime } = content
   const toc = (content.toc as unknown as Toc) ?? []
   const basePath = path.split('/')[0]
   const displayImage = images && images.length > 0 ? images[0] : ''
@@ -128,6 +143,14 @@ export default function DaveLayout({ content, authorDetails, next, prev, childre
           </aside>
 
           <div className="min-w-0 xl:col-span-3">
+            <AgeNotice
+              date={date}
+              lastmod={lastmod}
+              note={content.outdatedNote}
+              supersededBy={supersededBy}
+              hide={content.hideAgeNotice || content.postType === 'thought-leadership'}
+            />
+            {series && <SeriesNav name={series.name} parts={series.parts} currentSlug={slug} />}
             <div className="prose max-w-none pb-8 dark:prose-invert md:prose-lg">{children}</div>
             {/* Comments are switched off for this layout.
             {siteMetadata.comments && (
@@ -138,6 +161,8 @@ export default function DaveLayout({ content, authorDetails, next, prev, childre
 
             <footer className="space-y-8 border-t border-gray-200 pt-10 dark:border-gray-800">
               {primaryAuthor && <AuthorCard author={primaryAuthor} />}
+
+              <RelatedPosts posts={related} />
 
               {(next || prev) && (
                 <nav aria-label="More articles" className="grid gap-4 sm:grid-cols-2">
