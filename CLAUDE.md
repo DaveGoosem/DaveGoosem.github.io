@@ -82,6 +82,6 @@ After adding a Contentlayer document type or field, restart `npm run dev` — th
 
 **Content Security Policy** — `next.config.js` contains a hand-written CSP string. If you add any external script, font, frame, or image source (e.g. a new analytics provider, embed, or CDN), add its hostname to the appropriate CSP directive in that file or the browser will silently block it.
 
-**Remote images** — `next/image` only proxies domains listed in `next.config.js` → `images.remotePatterns`. Currently only `picsum.photos` is allowed. Add new domains there before using external image URLs in posts or components.
+**Remote images** — `next/image` only proxies domains listed in `next.config.js` → `images.remotePatterns`. None are configured at the moment (all images are local). Add an `images.remotePatterns` entry before using external image URLs in posts or components.
 
 **Bundle analysis** — run `ANALYZE=true npm run build` to open the webpack bundle visualiser. Useful before committing large new dependencies.
