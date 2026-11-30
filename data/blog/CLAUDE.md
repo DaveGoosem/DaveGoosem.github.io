@@ -15,6 +15,7 @@ lastmod: 'YYYY-MM-DD'
 tags: ['XMCloud', 'Sitecore', 'Next.js']
 draft: true
 summary: 'One-paragraph summary displayed on listing pages and in RSS.'
+postType: technical
 layout: DaveLayout
 images: ['/static/images/posts/YYYY/post-slug-name/og-image.png']
 authors: ['default']
@@ -32,6 +33,7 @@ canonicalUrl: ''
 | `tags`          | yes      | Array of strings; see tag list below — casing matters                                                            |
 | `draft`         | yes      | `true` while writing, `false` to publish                                                                         |
 | `summary`       | yes      | Also used for OG description and RSS — write a complete sentence                                                 |
+| `postType`      | no       | `technical` (default) or `thought-leadership`; only technical posts get the automatic age notice                 |
 | `layout`        | no       | Default: `DaveLayout` — see `layouts/CLAUDE.md` for differences                                                  |
 | `images`        | no       | **Must be non-empty before publishing.** First entry is the OG/social share image                                |
 | `authors`       | no       | Defaults to `['default']` (David Goosem)                                                                         |
@@ -42,7 +44,7 @@ canonicalUrl: ''
 
 ## Age Notice
 
-`DaveLayout` shows a notice at the top of any post whose `lastmod` (or `date`) is more than 3 years old (`AGE_NOTICE_YEARS` in `components/AgeNotice.tsx`). Setting `lastmod` after a substantial refresh resets the clock. Use the three fields above to customise it.
+`DaveLayout` shows a notice at the top of any **technical** post (see `postType`) whose `lastmod` (or `date`) is more than 3 years old (`AGE_NOTICE_YEARS` in `components/AgeNotice.tsx`). Setting `lastmod` after a substantial refresh resets the clock. Use the three fields above to customise it.
 
 ## Images
 

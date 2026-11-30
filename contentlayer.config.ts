@@ -96,7 +96,14 @@ export const Blog = defineDocumentType(() => ({
     layout: { type: 'string' },
     bibliography: { type: 'string' },
     canonicalUrl: { type: 'string' },
-    // Age notice (see components/AgeNotice.tsx)
+    // technical: how-to / implementation detail that dates; thought-leadership: opinion and strategy.
+    // Only technical posts get the automatic age notice (see components/AgeNotice.tsx).
+    postType: {
+      type: 'enum',
+      options: ['technical', 'thought-leadership'],
+      default: 'technical',
+    },
+    // Age notice overrides
     outdatedNote: { type: 'string' },
     supersededBy: { type: 'string' },
     hideAgeNotice: { type: 'boolean' },

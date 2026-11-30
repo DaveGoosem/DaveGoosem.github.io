@@ -13,7 +13,7 @@ interface Props {
   note?: string
   /** Resolved from frontmatter `supersededBy` (a post slug). */
   supersededBy?: { path: string; title: string }
-  /** Frontmatter `hideAgeNotice`: opt an evergreen post out of the automatic notice. */
+  /** Suppresses the automatic notice: frontmatter `hideAgeNotice`, or `postType: thought-leadership`. */
   hide?: boolean
 }
 

@@ -145,7 +145,7 @@ export default function DaveLayout({
               lastmod={lastmod}
               note={content.outdatedNote}
               supersededBy={supersededBy}
-              hide={content.hideAgeNotice}
+              hide={content.hideAgeNotice || content.postType === 'thought-leadership'}
             />
             <div className="prose max-w-none pb-8 dark:prose-invert md:prose-lg">{children}</div>
             {/* Comments are switched off for this layout.
