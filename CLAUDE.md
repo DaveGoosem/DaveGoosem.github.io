@@ -80,7 +80,7 @@ After adding a Contentlayer document type or field, restart `npm run dev` — th
 
 **Contentlayer scans all of `data/`** — any plain `.md` file placed inside `data/` (e.g. a `CLAUDE.md`) must be added to `contentDirExclude` in `contentlayer.config.ts` → `makeSource()`, otherwise Contentlayer warns and skips it at startup.
 
-**Content Security Policy** — `next.config.js` contains a hand-written CSP string. If you add any external script, font, frame, or image source (e.g. a new analytics provider, embed, or CDN), add its hostname to the appropriate CSP directive in that file or the browser will silently block it.
+**Content Security Policy** — `next.config.js` contains a hand-written CSP string. If you add any external script, font, frame, or image source (e.g. a new analytics provider, embed, or CDN), add its hostname to the appropriate CSP directive in that file or the browser will silently block it. `img-src`, `connect-src` and `media-src` are allow-lists (no `*`), so this includes images hot-linked from other sites in posts and any new fetch/beacon endpoint. `'unsafe-eval'` is dev-only.
 
 **Remote images** — `next/image` only proxies domains listed in `next.config.js` → `images.remotePatterns`. None are configured at the moment (all images are local). Add an `images.remotePatterns` entry before using external image URLs in posts or components.
 

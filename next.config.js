@@ -5,15 +5,26 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 })
 
 // You might need to insert additional domains in script-src if you are using external services
+// 'unsafe-eval' is only needed by the Next.js dev server (React Refresh), so production omits it.
+// 'unsafe-inline' scripts stay: pages are statically generated, so per-request nonces aren't possible,
+// and Next.js, next-themes and Google Analytics all rely on inline bootstrap scripts.
+const isDev = process.env.NODE_ENV !== 'production'
+const googleAnalytics = '*.google-analytics.com *.analytics.google.com www.googletagmanager.com'
+
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app www.googletagmanager.com/gtag/js www.google-analytics.com/analytics.js;
+  script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval'" : ''} giscus.app www.googletagmanager.com va.vercel-scripts.com;
   style-src 'self' 'unsafe-inline';
-  img-src * blob: data:;
-  media-src *.s3.amazonaws.com;
-  connect-src *;
+  img-src 'self' blob: data: ${googleAnalytics};
+  media-src 'self';
+  connect-src 'self' ${googleAnalytics};
   font-src 'self';
-  frame-src giscus.app
+  frame-src giscus.app;
+  object-src 'none';
+  base-uri 'self';
+  form-action 'self';
+  frame-ancestors 'none';
+  ${isDev ? '' : 'upgrade-insecure-requests;'}
 `
 
 const securityHeaders = [
