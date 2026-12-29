@@ -16,7 +16,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@next/bundle-analyzer": "15.5.29",
+    "@next/bundle-analyzer": "15.5.31",
     "@tailwindcss/forms": "^0.5.7",
     "@tailwindcss/typography": "^0.5.12",
     "@vercel/speed-insights": "^1.2.0",
@@ -26,7 +26,7 @@
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.2",
     "image-size": "2.0.4",
-    "next": "15.5.29",
+    "next": "15.5.31",
     "next-contentlayer2": "0.5.8",
     "next-themes": "^0.4.6",
     "pliny": "0.4.1",
